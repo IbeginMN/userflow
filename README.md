@@ -3,7 +3,9 @@
 **See any app as a map of its screens, states and triggers.** Then review it flow by flow,
 pin what needs to change, and hand the pins back to Claude Code.
 
-![The Userflow canvas showing a sample bakery app as three coloured flow lines](docs/canvas.png)
+**[Try the live demo](https://ibeginmn.github.io/userflow/)** - nothing to install.
+
+![Mapping a sample bakery app, pinning a problem, handing it to Claude Code, then comparing before and after](docs/demo.gif)
 
 Drawn like a metro map: each flow is a coloured line, each screen a station. The screens
 are real screenshots of your app, one for each state: empty, loading, error and so on.
@@ -128,6 +130,8 @@ To retake the sample app's screenshots, serve it first:
 - Userflow has no login. It's made for your own computer, so don't put it on a public server.
 - While it runs, other devices on your network can open it. To stop that, start it with
   `pnpm dev --hostname 127.0.0.1`.
+
+The live demo is built from the sample app with `pnpm build:demo`, which writes plain files to `out/`.
 
 Ideas for the tool are in [BACKLOG.md](BACKLOG.md). Issues and pull requests are welcome.
 

@@ -64,6 +64,8 @@ export type ProjectPayload = {
   brainstorm: Brainstorm
   problems: string[]
   version: number
+  // Set in the online demo: screenshots come from this folder and nothing is saved.
+  assetBase?: string
 }
 
 const nodeTypes = { screen: ScreenNode, lane: LaneNode, sticky: StickyNode, idea: IdeaNode }
@@ -405,6 +407,19 @@ function Canvas({ data, live }: { data: ProjectPayload; live: boolean }) {
     setSelection(null)
   }, [])
 
+  const { assetBase } = data
+  const save = React.useCallback(
+    async (file: "decisions" | "layout" | "brainstorm" | "history", body: unknown) => {
+      if (assetBase) return
+      await fetch(`/api/projects/${project.id}/${file}`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      })
+    },
+    [assetBase, project.id]
+  )
+
   const setDecision = React.useCallback<CanvasState["setDecision"]>(
     (key, value) => {
       const next = { ...decisionsRef.current }
@@ -414,13 +429,9 @@ function Canvas({ data, live }: { data: ProjectPayload; live: boolean }) {
       } else delete next[key]
       decisionsRef.current = next
       setDecisions(next)
-      fetch(`/api/projects/${project.id}/decisions`, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(next),
-      })
+      save("decisions", next)
     },
-    [project.id]
+    [save]
   )
 
   const saveLayout = React.useCallback(
@@ -428,39 +439,27 @@ function Canvas({ data, live }: { data: ProjectPayload; live: boolean }) {
       const next: Layout = { ...data.layout }
       for (const n of screens) next[n.id] = n.position
       for (const n of moved) if (n.type === "screen") next[n.id] = n.position
-      fetch(`/api/projects/${project.id}/layout`, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(next),
-      })
+      save("layout", next)
     },
-    [data.layout, screens, project.id]
+    [data.layout, screens, save]
   )
 
   const resetLayout = React.useCallback(async () => {
-    await fetch(`/api/projects/${project.id}/layout`, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: "{}",
-    })
+    await save("layout", {})
     setScreens(
       initialScreens.map((n) => ({ ...n, position: autoLayout(spec, {})[n.id] }))
     )
     setTimeout(() => rf.fitView({ duration: 500, padding: 0.06 }), 50)
-  }, [project.id, initialScreens, spec, setScreens, rf])
+  }, [save, initialScreens, spec, setScreens, rf])
 
   // ---- Brainstorm actions ---------------------------------------------------------
   const saveBoard = React.useCallback(
     (next: Brainstorm) => {
       boardRef.current = next
       setBoard(next)
-      fetch(`/api/projects/${project.id}/brainstorm`, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(next),
-      })
+      save("brainstorm", next)
     },
-    [project.id]
+    [save]
   )
 
   const changeItems = React.useCallback(
@@ -683,13 +682,9 @@ function Canvas({ data, live }: { data: ProjectPayload; live: boolean }) {
     (entries: HistoryEntry[]) => {
       const keys = entries.map(historyKey)
       setReviewed((cur) => new Set([...cur, ...keys]))
-      fetch(`/api/projects/${project.id}/history`, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ reviewed: keys }),
-      })
+      save("history", { reviewed: keys })
     },
-    [project.id]
+    [save]
   )
 
   const ctx: CanvasState = {
@@ -700,7 +695,7 @@ function Canvas({ data, live }: { data: ProjectPayload; live: boolean }) {
     changed,
     markReviewed,
     openViewer: (screenId, stateId, tab) => setViewer({ screenId, stateId, tab: tab ?? "pins" }),
-    asset: (rel) => `/api/projects/${project.id}/file/${rel}?v=${data.version}`,
+    asset: (rel) => (assetBase ? `${assetBase}/${rel}` : `/api/projects/${project.id}/file/${rel}?v=${data.version}`),
     hovered,
     setHovered,
     selection,

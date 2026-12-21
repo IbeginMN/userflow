@@ -12,7 +12,8 @@
     "capture": "node scripts/capture.mjs",
     "register": "node scripts/register.mjs",
     "typecheck": "tsc --noEmit",
-    "pin": "node scripts/pin.mjs"
+    "pin": "node scripts/pin.mjs",
+    "build:demo": "node scripts/build-demo.mjs"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.44.0",

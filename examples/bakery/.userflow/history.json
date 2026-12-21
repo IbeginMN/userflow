@@ -1,0 +1,10 @@
+[
+  {
+    "screen": "pay",
+    "state": "error",
+    "before": "history/pay--error--2026-12-21T18-27-33-467Z.png",
+    "after": "screens/pay--error.png",
+    "at": "2026-12-21T18:27:33.467Z",
+    "reviewed": false
+  }
+]

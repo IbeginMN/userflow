@@ -8,8 +8,10 @@
   "screen:pay": {
     "status": "rework",
     "note": "Say if the pickup slot is still held after the card is declined.",
-    "updatedAt": "2026-12-22T00:00:00.000Z",
-    "progress": "open"
+    "updatedAt": "2026-12-21T18:27:33.817Z",
+    "progress": "done",
+    "resolution": "The declined card screen now says the pickup slot is held for 10 minutes.",
+    "resolvedAt": "2026-12-21T18:27:33.817Z"
   },
   "screen:code": {
     "status": "question",
