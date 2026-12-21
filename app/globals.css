@@ -1,0 +1,164 @@
+/* Userflow theme: a metro map. Every flow is a coloured line, every screen a station.
+   Flat surfaces, crisp edges, one signal yellow for "you are here". */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #12151c;
+  --popover: #ffffff;
+  --popover-foreground: #12151c;
+  --muted: #f1f3f6;
+  --muted-foreground: #5a6372;
+  --secondary-foreground: #3a4250;
+  --border: #d9dde4;
+  --grid: #cdd2db;
+  --ring: #12151c;
+
+  /* Selected, active, primary action. Always carries dark text. */
+  --signal: #ffce00;
+  --signal-hover: #f2bf00;
+  --signal-foreground: #12151c;
+
+  /* One meaning per colour */
+  --info: #0b57d0;
+  --success: #0a7a4b;
+  --warning: #b4470e;
+  --destructive: #c8202f;
+  --violet: #6d3fd4;
+  --pink: #b3246b;
+  --state-empty: #8a94a6;
+  --state-disabled: #a9b1bf;
+
+  /* Flow lines */
+  --line-1: #0b57d0;
+  --line-2: #0a7a4b;
+  --line-3: #b4470e;
+  --line-4: #8a2bb8;
+  --line-5: #00717d;
+  --line-6: #b3246b;
+  --line-7: #666500;
+  --line-8: #4a5568;
+  --line-foreground: #ffffff;
+
+  --scrim: rgb(18 21 28 / 45%);
+  --panel-shadow: 0 1px 2px rgb(18 21 28 / 6%), 0 8px 24px rgb(18 21 28 / 8%);
+}
+
+.dark {
+  --background: #101216;
+  --foreground: #f3f5f8;
+  --popover: #191c22;
+  --popover-foreground: #f3f5f8;
+  --muted: #252a32;
+  --muted-foreground: #a6aebb;
+  --secondary-foreground: #ccd2dc;
+  --border: #333943;
+  --grid: #2b3039;
+  --ring: #ffce00;
+
+  --signal-hover: #ffdb4d;
+
+  --info: #6fa8ff;
+  --success: #4fd08c;
+  --warning: #ff9f45;
+  --destructive: #ff7272;
+  --violet: #b794ff;
+  --pink: #ff85c2;
+  --state-empty: #8792a5;
+  --state-disabled: #667083;
+
+  --line-1: #6fa8ff;
+  --line-2: #4fd08c;
+  --line-3: #ff9a5c;
+  --line-4: #cf8bf5;
+  --line-5: #45cbd8;
+  --line-6: #ff85bb;
+  --line-7: #d3cb3f;
+  --line-8: #a9b4c6;
+  --line-foreground: #101216;
+
+  --scrim: rgb(0 0 0 / 60%);
+  --panel-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+@theme inline {
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-pink: var(--pink);
+  --color-scrim: var(--scrim);
+
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --shadow-panel: var(--panel-shadow);
+}
+
+/* The one floating surface: toolbars, side panel, menus, dialogs, cards */
+@utility panel {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--panel-shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="menuitem"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+[data-sonner-toast] {
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--panel-shadow) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

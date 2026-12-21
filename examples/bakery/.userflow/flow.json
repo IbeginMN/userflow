@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Crumb Bakery",
+    "platform": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "summary": "A made-up bakery app: order bread, pay and pick it up."
+  },
+  "flows": [
+    {
+      "id": "start",
+      "name": "Get started",
+      "description": "From opening the app to a confirmed phone number."
+    },
+    {
+      "id": "order",
+      "name": "Order bread",
+      "description": "Pick something, choose a time and pay."
+    },
+    {
+      "id": "after",
+      "name": "After the order",
+      "description": "Follow the order and look back at old ones."
+    }
+  ],
+  "screens": [
+    {
+      "id": "welcome",
+      "name": "Welcome",
+      "flow": "start",
+      "route": "#/welcome",
+      "file": "index.html",
+      "description": "The first thing a new customer sees.",
+      "entry": true,
+      "states": [
+        {
+          "id": "default",
+          "name": "Welcome",
+          "kind": "default",
+          "when": "First time opening the app",
+          "image": "screens/welcome--default.png"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "Phone number",
+      "flow": "start",
+      "route": "#/phone",
+      "file": "index.html",
+      "description": "Asks for a number, so the bakery can text when it's ready.",
+      "states": [
+        {
+          "id": "default",
+          "name": "Empty",
+          "kind": "default",
+          "when": "The screen opens",
+          "image": "screens/phone--default.png"
+        },
+        {
+          "id": "error",
+          "name": "Number too short",
+          "kind": "error",
+          "when": "Fewer than 10 digits",
+          "image": "screens/phone--error.png"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Text code",
+      "flow": "start",
+      "kind": "sheet",
+      "status": "missing",
+      "description": "The code screen is planned but not built yet.",
+      "states": [
+        {
+          "id": "default",
+          "name": "Enter code",
+          "kind": "default",
+          "when": "A code was sent"
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "flow": "order",
+      "route": "#/menu",
+      "file": "index.html",
+      "description": "Everything that's still available today.",
+      "entry": true,
+      "states": [
+        {
+          "id": "default",
+          "name": "Full menu",
+          "kind": "default",
+          "when": "The menu loaded",
+          "image": "screens/menu--default.png"
+        },
+        {
+          "id": "loading",
+          "name": "Loading",
+          "kind": "loading",
+          "when": "Waiting for the menu",
+          "image": "screens/menu--loading.png"
+        },
+        {
+          "id": "empty",
+          "name": "Sold out",
+          "kind": "empty",
+          "when": "Nothing left to sell today",
+          "image": "screens/menu--empty.png"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "flow": "order",
+      "route": "#/product",
+      "file": "index.html",
+      "description": "One item, with its price and options.",
+      "states": [
+        {
+          "id": "default",
+          "name": "Available",
+          "kind": "default",
+          "when": "At least one left",
+          "image": "screens/product--default.png"
+        },
+        {
+          "id": "disabled",
+          "name": "Sold out",
+          "kind": "disabled",
+          "when": "The last one was just sold",
+          "image": "screens/product--disabled.png"
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "name": "Basket",
+      "flow": "order",
+      "route": "#/cart",
+      "file": "index.html",
+      "description": "What the customer is about to buy.",
+      "states": [
+        {
+          "id": "default",
+          "name": "With items",
+          "kind": "filled",
+          "when": "At least one item added",
+          "image": "screens/cart--default.png"
+        },
+        {
+          "id": "empty",
+          "name": "Empty",
+          "kind": "empty",
+          "when": "Nothing added yet",
+          "image": "screens/cart--empty.png"
+        }
+      ]
+    },
+    {
+      "id": "pickup",
+      "name": "Pickup time",
+      "flow": "order",
+      "route": "#/pickup",
+      "file": "index.html",
+      "description": "Half-hour slots. Full ones can't be picked.",
+      "states": [
+        {
+          "id": "default",
+          "name": "Choose a time",
+          "kind": "default",
+          "when": "Opened from the basket",
+          "image": "screens/pickup--default.png"
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "name": "Pay",
+      "flow": "order",
+      "route": "#/pay",
+      "file": "index.html",
+      "description": "The last step before the order is placed.",
+      "states": [
+        {
+          "id": "default",
+          "name": "Ready to pay",
+          "kind": "default",
+          "when": "A pickup time is chosen",
+          "image": "screens/pay--default.png"
+        },
+        {
+          "id": "loading",
+          "name": "Paying",
+          "kind": "loading",
+          "when": "Waiting for the bank",
+          "image": "screens/pay--loading.png"
+        },
+        {
+          "id": "error",
+          "name": "Card declined",
+          "kind": "error",
+          "when": "The bank refused the payment",
+          "image": "screens/pay--error.png"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "name": "Order placed",
+      "flow": "after",
+      "route": "#/done",
+      "file": "index.html",
+      "description": "Confirms the order number and the pickup time.",
+      "entry": true,
+      "states": [
+        {
+          "id": "default",
+          "name": "Confirmed",
+          "kind": "success",
+          "when": "The payment went through",
+          "image": "screens/done--default.png"
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "name": "Track order",
+      "flow": "after",
+      "route": "#/track",
+      "file": "index.html",
+      "description": "Shows how far along the order is.",
+      "states": [
+        {
+          "id": "default",
+          "name": "Baking",
+          "kind": "default",
+          "when": "The order is being made",
+          "image": "screens/track--default.png"
+        },
+        {
+          "id": "success",
+          "name": "Ready",
+          "kind": "success",
+          "when": "The bakery marks it ready",
+          "image": "screens/track--success.png"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Your orders",
+      "flow": "after",
+      "route": "#/orders",
+      "file": "index.html",
+      "description": "Current and past orders.",
+      "states": [
+        {
+          "id": "default",
+          "name": "With orders",
+          "kind": "default",
+          "when": "At least one order",
+          "image": "screens/orders--default.png"
+        },
+        {
+          "id": "empty",
+          "name": "No orders",
+          "kind": "empty",
+          "when": "A new customer",
+          "image": "screens/orders--empty.png"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "welcome-phone",
+      "from": "welcome",
+      "to": "phone",
+      "trigger": "Tap Start an order",
+      "kind": "primary"
+    },
+    {
+      "id": "phone-code",
+      "from": "phone",
+      "to": "code",
+      "trigger": "Tap Send code",
+      "kind": "primary"
+    },
+    {
+      "id": "code-menu",
+      "from": "code",
+      "to": "menu",
+      "trigger": "Right code",
+      "kind": "primary"
+    },
+    {
+      "id": "welcome-menu",
+      "from": "welcome",
+      "to": "menu",
+      "trigger": "Already signed in",
+      "kind": "system",
+      "condition": "A saved session exists"
+    },
+    {
+      "id": "menu-product",
+      "from": "menu",
+      "to": "product",
+      "trigger": "Tap an item",
+      "kind": "primary"
+    },
+    {
+      "id": "product-cart",
+      "from": "product",
+      "to": "cart",
+      "trigger": "Tap Add to basket",
+      "kind": "primary"
+    },
+    {
+      "id": "product-menu",
+      "from": "product",
+      "to": "menu",
+      "trigger": "Back",
+      "kind": "back"
+    },
+    {
+      "id": "cart-pickup",
+      "from": "cart",
+      "to": "pickup",
+      "trigger": "Tap Choose pickup time",
+      "kind": "primary"
+    },
+    {
+      "id": "cart-menu",
+      "from": "cart",
+      "to": "menu",
+      "trigger": "Tap See the menu",
+      "kind": "branch",
+      "fromState": "empty"
+    },
+    {
+      "id": "pickup-pay",
+      "from": "pickup",
+      "to": "pay",
+      "trigger": "Tap Continue to pay",
+      "kind": "primary"
+    },
+    {
+      "id": "pay-done",
+      "from": "pay",
+      "to": "done",
+      "trigger": "Payment accepted",
+      "kind": "primary"
+    },
+    {
+      "id": "pay-pickup",
+      "from": "pay",
+      "to": "pickup",
+      "trigger": "Slot filled up while paying",
+      "kind": "error"
+    },
+    {
+      "id": "done-track",
+      "from": "done",
+      "to": "track",
+      "trigger": "Tap Track my order",
+      "kind": "primary"
+    },
+    {
+      "id": "done-menu",
+      "from": "done",
+      "to": "menu",
+      "trigger": "Tap Back to menu",
+      "kind": "branch"
+    },
+    {
+      "id": "orders-track",
+      "from": "orders",
+      "to": "track",
+      "trigger": "Tap a current order",
+      "kind": "branch"
+    },
+    {
+      "id": "track-orders",
+      "from": "track",
+      "to": "orders",
+      "trigger": "Tap I picked it up",
+      "kind": "primary",
+      "fromState": "success"
+    }
+  ],
+  "notes": [
+    "The text code screen isn't built, so new customers can't finish signing up.",
+    "The sold out menu has no button. The customer is stuck until the next morning.",
+    "A declined card doesn't say if the pickup slot is still held."
+  ]
+}

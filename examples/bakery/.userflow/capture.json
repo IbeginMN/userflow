@@ -1,0 +1,121 @@
+{
+  "baseUrl": "http://localhost:8099",
+  "scale": 2,
+  "colorScheme": "light",
+  "shots": [
+    {
+      "screen": "welcome",
+      "state": "default",
+      "path": "/#/welcome",
+      "delay": 200
+    },
+    {
+      "screen": "phone",
+      "state": "default",
+      "path": "/#/phone",
+      "delay": 200
+    },
+    {
+      "screen": "phone",
+      "state": "error",
+      "path": "/#/phone?state=error",
+      "delay": 200
+    },
+    {
+      "screen": "menu",
+      "state": "default",
+      "path": "/#/menu",
+      "delay": 200
+    },
+    {
+      "screen": "menu",
+      "state": "loading",
+      "path": "/#/menu?state=loading",
+      "delay": 200
+    },
+    {
+      "screen": "menu",
+      "state": "empty",
+      "path": "/#/menu?state=empty",
+      "delay": 200
+    },
+    {
+      "screen": "product",
+      "state": "default",
+      "path": "/#/product",
+      "delay": 200
+    },
+    {
+      "screen": "product",
+      "state": "disabled",
+      "path": "/#/product?state=disabled",
+      "delay": 200
+    },
+    {
+      "screen": "cart",
+      "state": "default",
+      "path": "/#/cart",
+      "delay": 200
+    },
+    {
+      "screen": "cart",
+      "state": "empty",
+      "path": "/#/cart?state=empty",
+      "delay": 200
+    },
+    {
+      "screen": "pickup",
+      "state": "default",
+      "path": "/#/pickup",
+      "delay": 200
+    },
+    {
+      "screen": "pay",
+      "state": "default",
+      "path": "/#/pay",
+      "delay": 200
+    },
+    {
+      "screen": "pay",
+      "state": "loading",
+      "path": "/#/pay?state=loading",
+      "delay": 200
+    },
+    {
+      "screen": "pay",
+      "state": "error",
+      "path": "/#/pay?state=error",
+      "delay": 200
+    },
+    {
+      "screen": "done",
+      "state": "default",
+      "path": "/#/done",
+      "delay": 200
+    },
+    {
+      "screen": "track",
+      "state": "default",
+      "path": "/#/track",
+      "delay": 200
+    },
+    {
+      "screen": "track",
+      "state": "success",
+      "path": "/#/track?state=success",
+      "delay": 200
+    },
+    {
+      "screen": "orders",
+      "state": "default",
+      "path": "/#/orders",
+      "delay": 200
+    },
+    {
+      "screen": "orders",
+      "state": "empty",
+      "path": "/#/orders?state=empty",
+      "delay": 200
+    }
+  ]
+}

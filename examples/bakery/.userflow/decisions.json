@@ -1,0 +1,20 @@
+{
+  "screen:menu": {
+    "status": "approved",
+    "note": "",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "progress": "open"
+  },
+  "screen:pay": {
+    "status": "rework",
+    "note": "Say if the pickup slot is still held after the card is declined.",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "progress": "open"
+  },
+  "screen:code": {
+    "status": "question",
+    "note": "Do we need a code at all for a bakery order?",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "progress": "open"
+  }
+}

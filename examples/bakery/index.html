@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crumb</title>
+<!-- A made-up bakery app, only here to give Userflow something to map. Each screen
+     state is a hash, for example #/cart or #/cart?state=empty -->
+<style>
+  :root { --ink: #1d2433; --soft: #5b6476; --line: #e3e6ec; --tile: #f3f5f8; --brand: #0f6b4f; --bad: #b3261e; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 500 16px/1.5 "Avenir Next", Avenir, Futura, "Century Gothic", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  main { min-height: 100vh; display: flex; flex-direction: column; gap: 20px; padding: 60px 20px 28px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+  h2 { font-size: 17px; font-weight: 700; } p { color: var(--soft); }
+  .btn { display: grid; place-items: center; height: 54px; border-radius: 14px; background: var(--brand); color: #fff; font-weight: 700; }
+  .btn.alt { background: #fff; color: var(--ink); border: 1.5px solid var(--line); } .btn.off { opacity: .4; }
+  .end { margin-top: auto; display: grid; gap: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .tile { display: grid; gap: 8px; }
+  .pic { display: grid; place-items: center; height: 132px; border-radius: 16px; background: var(--c, var(--tile)); } .pic svg { width: 84px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); } .row > :last-child { margin-left: auto; font-weight: 700; }
+  .row .pic { width: 64px; height: 64px; border-radius: 12px; } .row .pic svg { width: 42px; }
+  .field { height: 54px; border: 1.5px solid var(--line); border-radius: 14px; padding: 0 16px; display: flex; align-items: center; color: var(--soft); } .field.on { color: var(--ink); } .field.bad { border-color: var(--bad); }
+  .err { color: var(--bad); font-weight: 600; } .chips { display: flex; gap: 8px; } .chip { padding: 8px 14px; border-radius: 99px; background: var(--tile); font-weight: 600; } .chip.on { background: var(--ink); color: #fff; }
+  .mid { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; } .mid .pic { width: 150px; height: 150px; border-radius: 50%; }
+  .skel { height: 132px; border-radius: 16px; background: var(--tile); } .skel.s { height: 16px; width: 70%; border-radius: 6px; }
+  .big { height: 300px; margin: -60px -20px 0; border-radius: 0 0 28px 28px; } .big svg { width: 190px; }
+  .splash { background: var(--brand); color: #fff; } .splash p { color: #d6ebe3; } .bar { height: 8px; border-radius: 8px; background: var(--tile); overflow: hidden; } .bar i { display: block; height: 100%; width: 60%; background: var(--brand); }
+</style>
+<main id="app"></main>
+<script>
+  const art = {
+    loaf: '<path d="M10 58c-6-22 8-38 40-38s46 16 40 38c-1 8-6 12-12 12H22c-6 0-11-4-12-12Z" fill="#d08a45"/><path d="M32 30l8 16M48 28l8 16M64 30l8 16" stroke="#fbe3c2" stroke-width="5" stroke-linecap="round"/>',
+    roll: '<circle cx="50" cy="46" r="32" fill="#e0a55d"/><path d="M50 46c0-6 8-6 8 1 0 9-16 9-16-2 0-15 26-14 26 3 0 19-34 19-36-1" fill="none" stroke="#9c5a26" stroke-width="5" stroke-linecap="round"/>',
+    ring: '<circle cx="50" cy="46" r="23" fill="none" stroke="#c97b3a" stroke-width="19"/><path d="M36 26l3 5M60 24l-2 6M74 44l-6 1M30 60l5-3M58 69l-1-6" stroke="#fff3df" stroke-width="4" stroke-linecap="round"/>',
+    pie: '<path d="M12 48h76l-9 20a6 6 0 0 1-6 4H27a6 6 0 0 1-6-4Z" fill="#b9682e"/><path d="M10 48c4-20 20-28 40-28s36 8 40 28Z" fill="#e7b06a"/><circle cx="38" cy="38" r="4" fill="#a3243b"/><circle cx="52" cy="32" r="4" fill="#a3243b"/><circle cx="64" cy="40" r="4" fill="#a3243b"/>',
+  }
+  const pic = (k, c, x = "") => `<div class="pic ${x}" style="--c:${c}"><svg viewBox="0 0 100 90">${art[k]}</svg></div>`
+  const items = [["loaf", "Country loaf", "$6.50", "#e8f1ec"], ["roll", "Cinnamon roll", "$3.20", "#e6eefb"], ["ring", "Seeded bagel", "$2.40", "#f0eafa"], ["pie", "Cherry pie", "$14.00", "#fbe9ec"]]
+  const tile = ([k, n, p, c]) => `<div class="tile">${pic(k, c)}<div><h2>${n}</h2><p>${p}</p></div></div>`
+  const row = ([k, n, p, c], q) => `<div class="row">${pic(k, c)}<div><h2>${n}</h2><p>${q}</p></div><span>${p}</span></div>`
+  const btn = (t, x = "") => `<div class="btn ${x}">${t}</div>`, end = (...b) => `<div class="end">${b.join("")}</div>`
+  const mid = (k, h, t) => `<div class="mid">${pic(k, "#e8f1ec")}<h1>${h}</h1><p>${t}</p></div>`
+  const S = {
+    welcome: () => (app.className = "splash", `<div class="mid">${pic("loaf", "#ffffff22")}<h1>Crumb</h1><p>Fresh bread, ready when you are.</p></div>` + end('<div class="btn alt">Start an order</div>')),
+    phone: (s) => `<h1>What's your phone number?</h1><p>We text you when your order is ready.</p><div class="field ${s === "error" ? "bad on" : ""}">${s === "error" ? "555 01" : "555 0100 000"}</div>${s === "error" ? '<p class="err">That number is too short.</p>' : ""}` + end(btn("Send code", s ? "" : "off")),
+    menu: (s) => `<h1>Good morning</h1><div class="chips"><span class="chip on">All</span><span class="chip">Bread</span><span class="chip">Sweet</span></div>` + (s === "loading" ? '<div class="grid">' + '<div class="tile"><div class="skel"></div><div class="skel s"></div></div>'.repeat(4) + "</div>" : s === "empty" ? mid("ring", "Sold out today", "The oven is back on at 6 am.") : `<div class="grid">${items.map(tile).join("")}</div>`),
+    product: (s) => pic("loaf", "#e8f1ec", "big") + `<h1>Country loaf</h1><p>Slow-risen for 24 hours, with a dark crust and a soft middle.</p><h2>$6.50</h2><div class="chips"><span class="chip on">Whole</span><span class="chip">Sliced</span></div>` + end(btn(s === "disabled" ? "Sold out" : "Add to basket", s === "disabled" ? "off" : "")),
+    cart: (s) => s === "empty" ? mid("roll", "Your basket is empty", "Add something warm.") + end(btn("See the menu")) : `<h1>Basket</h1><div>${row(items[0], "1 whole")}${row(["roll", "Cinnamon roll", "$6.40", "#e6eefb"], "2 pieces")}<div class="row"><h2>Total</h2><span>$12.90</span></div></div>` + end(btn("Choose pickup time")),
+    pickup: () => `<h1>When will you pick it up?</h1><div>${["8:00 - 8:30", "8:30 - 9:00", "9:00 - 9:30", "9:30 - 10:00"].map((t, i) => `<div class="row"><h2>${t}</h2><span>${i === 1 ? "Selected" : i === 3 ? "Full" : "Free"}</span></div>`).join("")}</div>` + end(btn("Continue to pay")),
+    pay: (s) => `<h1>Pay $12.90</h1><div class="field on ${s === "error" ? "bad" : ""}">Card ending 4242</div>${s === "error" ? '<p class="err">Your bank said no. Try another card.</p>' : ""}<div class="field">Add a promo code</div>` + end(btn(s === "loading" ? "Paying..." : s === "error" ? "Try again" : "Pay now", s === "loading" ? "off" : "")),
+    done: () => mid("loaf", "It's in the oven", "Order 118. Pick up between 8:30 and 9:00.") + end(btn("Track my order"), btn("Back to menu", "alt")),
+    orders: (s) => s === "empty" ? mid("ring", "No orders yet", "Your past orders will show up here.") + end(btn("See the menu")) : `<h1>Your orders</h1><div>${row(["loaf", "Order 118", "$12.90", "#e8f1ec"], "Baking now")}${row(["pie", "Order 97", "$14.00", "#fbe9ec"], "Picked up")}${row(["ring", "Order 82", "$7.20", "#f0eafa"], "Picked up")}</div>`,
+    track: (s) => `<h1>${s === "success" ? "Ready to pick up" : "Baking now"}</h1><p>Order 118</p><div class="bar"><i style="width:${s === "success" ? 100 : 60}%"></i></div><div>${row(items[0], "1 whole")}${row(["roll", "Cinnamon roll", "$6.40", "#e6eefb"], "2 pieces")}</div>` + end(btn(s === "success" ? "I picked it up" : "Get directions")),
+  }
+  const app = document.getElementById("app")
+  function render() {
+    const [name, q = ""] = location.hash.slice(2).split("?")
+    app.className = ""
+    app.innerHTML = (S[name] ?? S.welcome)(new URLSearchParams(q).get("state") ?? "")
+  }
+  addEventListener("hashchange", render)
+  render()
+</script>
+</html>
