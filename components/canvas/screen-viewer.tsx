@@ -134,8 +134,9 @@ export function ScreenViewer({ target, onClose }: { target: ViewerTarget; onClos
             </ul>
           </nav>
 
-          {/* Stage */}
-          <div className="relative grid min-h-0 place-items-center overflow-hidden bg-background/40 p-6 max-md:min-h-[70vh]">
+          {/* Stage. A size container: pictures measure themselves against it (cqw / cqh),
+              so a tall phone and a wide web page both fit whole. */}
+          <div className="relative grid min-h-0 [container-type:size] place-items-center overflow-hidden bg-background/40 p-6 max-md:min-h-[70vh]">
             {tab === "pins" ? (
               state.image ? (
                 <SpotStage
@@ -295,18 +296,18 @@ function SpotStage({
   onSelect: (key: string) => void
 }) {
   return (
-    <div className="relative h-full max-h-full">
+    <div className="relative">
       <button
         type="button"
         aria-label="Pin a spot on this screenshot"
-        className="block h-full cursor-crosshair overflow-hidden rounded-[20px] border border-border focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+        className="block cursor-crosshair overflow-hidden rounded-[20px] border border-border focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect()
           onPick(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100)
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} draggable={false} className="block h-full w-auto object-contain" />
+        <img src={src} alt={alt} draggable={false} className="block max-h-[calc(100cqh-2px)] max-w-[calc(100cqw-2px)]" />
       </button>
       {spots.map(([key, pin], i) => (
         <SpotMarker key={key} n={i + 1} pin={pin} active={active === key} onClick={() => onSelect(key)} />
@@ -400,15 +401,15 @@ function SpotRow({
 
 function Compare({ before, after, at }: { before: string; after: string; at: string }) {
   return (
-    <div className="grid h-full max-h-full grid-cols-2 gap-6">
+    <div className="grid grid-cols-2 gap-6">
       {[
         ["Before", before],
         [`After · ${new Date(at).toLocaleString()}`, after],
       ].map(([label, src]) => (
-        <figure key={label} className="flex h-full min-h-0 flex-col items-center gap-2">
+        <figure key={label} className="flex flex-col items-center gap-2">
           <figcaption className="text-xs font-semibold text-muted-foreground">{label}</figcaption>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={label} className="min-h-0 flex-1 rounded-[20px] border border-border object-contain" />
+          <img src={src} alt={label} className="max-h-[calc(100cqh-3rem)] max-w-[calc(50cqw-0.75rem)] rounded-[20px] border border-border" />
         </figure>
       ))}
     </div>
