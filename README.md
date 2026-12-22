@@ -1,9 +1,12 @@
 # Userflow
 
 **See any app as a map of its screens, states and triggers.** Then review it flow by flow,
-pin what needs to change, and hand the pins back to Claude Code.
+pin what needs to change, and hand the pins back to your AI coding agent.
 
 **[Try the live demo](https://ibeginmn.github.io/userflow/)** - nothing to install.
+
+**Works with** Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot. Userflow is an
+[Agent Skill](https://agentskills.io) (a `SKILL.md` file), the format all five read.
 
 ![Mapping a sample bakery app, pinning a problem, handing it to Claude Code, then comparing before and after](docs/demo.gif)
 
@@ -28,16 +31,28 @@ Open http://localhost:4400 and pick **Crumb Bakery**, a made-up app that comes w
 
 ## Map your own app
 
-You need [Claude Code](https://claude.com/claude-code). From the userflow folder, set up once:
+You need one AI coding agent. From the userflow folder, set up once:
 
 ```bash
-mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/userflow" ~/.claude/skills/userflow   # adds the /userflow command
-pnpm exec playwright install chromium                    # the browser that takes screenshots
+pnpm skill                              # adds /userflow to every agent it finds
+pnpm exec playwright install chromium   # the browser that takes screenshots
 ```
 
-Then open your app's project in Claude Code and type `/userflow`. Claude reads the code,
-maps every flow, takes the screenshots, and your project shows up on the canvas.
+`pnpm skill` links the skill into each agent's skills folder and never replaces a skill you
+already have. For an agent you haven't opened yet, name it: `pnpm skill --agent codex`.
+
+Then open your app's project in your agent and ask for Userflow:
+
+| Agent | How to start it | Skill folder `pnpm skill` links |
+|---|---|---|
+| Claude Code | type `/userflow` | `~/.claude/skills` |
+| Cursor | type `/userflow` in Agent chat | `~/.claude/skills` |
+| Codex (CLI, IDE) | type `$userflow` | `~/.agents/skills` |
+| Gemini CLI | ask "map the flows with userflow" | `~/.agents/skills` |
+| GitHub Copilot (CLI, VS Code) | type `/userflow` in your prompt | `~/.agents/skills`, `~/.copilot/skills` |
+
+The agent reads the code, maps every flow, takes the screenshots, and your project shows up
+on the canvas. It needs to run shell commands and open images, which all five can do.
 
 ## What you can do
 
@@ -48,7 +63,7 @@ maps every flow, takes the screenshots, and your project shows up on the canvas.
 - **Check every state**, not only the happy path. Missing screens are marked too.
 - **Pin decisions.** Mark a screen Approved, Rework or Question, or pin one exact spot on
   its screenshot.
-- **Hand off.** Copy your pins as one prompt for Claude Code, then compare before and after.
+- **Hand off.** Copy your pins as one prompt for your agent, then compare before and after.
 - **Present and brainstorm.** Walk the team through each flow, and add notes and proposed
   screens live.
 
@@ -75,7 +90,7 @@ Selections, reach, routes and lens are kept in the URL, so a link reopens the sa
 
 1. Pin on the canvas: select a screen or trigger and choose Rework or Question, or open a
    screen large (double-click it) and click a spot on the screenshot.
-2. Pins button → **Copy handoff** → paste into the project's Claude session.
+2. Pins button → **Copy handoff** → paste into your agent, in that project.
 3. The session works each pin, recaptures the screen and marks the pin done (`pnpm pin`).
 4. The canvas shows it live: a green **Review** badge on the screen, a "Done, waiting for
    your review" group in Pins, and the old vs new screenshot under **Before / after**.

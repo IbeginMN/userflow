@@ -13,7 +13,8 @@
     "register": "node scripts/register.mjs",
     "typecheck": "tsc --noEmit",
     "pin": "node scripts/pin.mjs",
-    "build:demo": "node scripts/build-demo.mjs"
+    "build:demo": "node scripts/build-demo.mjs",
+    "skill": "node scripts/install-skill.mjs"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.44.0",

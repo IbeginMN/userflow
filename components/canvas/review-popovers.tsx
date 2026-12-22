@@ -84,7 +84,7 @@ export function PinsPopover() {
               if (!prompt) return
               await navigator.clipboard.writeText(prompt)
               toast.success("Handoff copied", {
-                description: "Paste it into the project's Claude session.",
+                description: "Paste it into your coding agent, in that project.",
               })
             }}
           >

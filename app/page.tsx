@@ -26,7 +26,7 @@ export default async function Home() {
             <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance text-foreground">Every screen, state and trigger, on one canvas.</h1>
             <p className="text-base leading-relaxed text-secondary-foreground">
               Run <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm">/userflow</code> in any
-              project&apos;s Claude session. It maps the flows, captures the screens and shows up here.
+              project with your coding agent. It maps the flows, captures the screens and shows up here.
             </p>
           </div>
           <AddProject />
@@ -36,7 +36,7 @@ export default async function Home() {
           <div className="panel flex flex-col items-start gap-3 rounded-xl p-8">
             <h2 className="text-lg font-bold">No projects yet</h2>
             <p className="max-w-xl text-sm text-secondary-foreground">
-              Open a project in Claude Code and run /userflow. When it finishes, the project appears here on its own.
+              Open a project in Claude Code, Codex, Gemini CLI, Cursor or GitHub Copilot and run /userflow. When it finishes, the project appears here on its own.
             </p>
           </div>
         ) : (

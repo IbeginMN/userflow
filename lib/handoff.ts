@@ -1,7 +1,7 @@
 import type { Decisions, FlowSpec } from "@/lib/spec"
 
 // Turns the open pins into one prompt the director pastes into the project's
-// Claude session. The session works them through the /userflow skill.
+// coding agent session. The session works them through the /userflow skill.
 export function handoffPrompt(spec: FlowSpec, decisions: Decisions, projectPath: string) {
   const open = Object.entries(decisions).filter(
     ([, d]) => d.status !== "approved" && d.progress !== "done"

@@ -8,7 +8,7 @@ import path from "node:path"
 import { Brainstorm, crossCheck, Decisions, FlowSpec, History, Layout } from "@/lib/spec"
 
 // Projects live wherever they live on disk. The registry is one small file in the
-// home folder, so any Claude session can register its project with one line:
+// home folder, so any agent session can register its project with one line:
 //   node <userflow>/scripts/register.mjs <project-path>
 const REGISTRY = path.join(os.homedir(), ".userflow", "projects.json")
 

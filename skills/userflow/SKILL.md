@@ -5,10 +5,13 @@ description: Map the current project's user flows (every screen, state, trigger 
 
 # /userflow - map this project for the Userflow canvas
 
-This skill lives inside the Userflow repo, at `skills/userflow`, and is linked into
-`~/.claude/skills`. Find the repo (call it `UF`) by following the link:
-`UF=$(cd -P ~/.claude/skills/userflow && cd ../.. && pwd)`. If `$UF/lib/spec.ts` doesn't
+This skill lives inside the Userflow repo, at `skills/userflow`, and `pnpm skill` links it
+into the agents' skills folders (`~/.claude/skills`, `~/.agents/skills` or
+`~/.copilot/skills`). Find the repo (call it `UF`) by following the link from the folder
+this file was loaded from, for example:
+`UF=$(cd -P ~/.agents/skills/userflow && cd ../.. && pwd)`. If `$UF/lib/spec.ts` doesn't
 exist, the skill was copied instead of linked: ask the user where they cloned Userflow.
+Run every `pnpm` command below from inside `UF`.
 
 It reads `<project>/.userflow/` and live-reloads within 2 seconds of any change.
 The user reviews the map visually, like a UX director, so write for a designer.
@@ -43,7 +46,7 @@ render a screen in a browser, work on a throwaway copy outside the project (see 
    - Find how the app renders in a browser (web dev server, Expo web, Storybook). If guards, native-only code or auth block it, write `.userflow/shadow.sh` that copies the project to `~/.userflow/shadows/<name>` (rsync source, `cp -R` node_modules), patches only the copy, and starts its dev server with env vars on the command line. Never write .env files.
    - Write `.userflow/capture.json`: the default state of every renderable screen first, then other states. Force states with network stubs (`routes`: long delay = loading, `[]` = empty, 500 = error), form steps and query params.
    - Run `cd UF && pnpm -s capture <project>` (`--only <screenId>` to redo one).
-   - **Look at every PNG** you produced (Read the image). It must show that screen in that state: not a redirect, not a blank or half-loaded frame, not an error overlay. Fix and recapture; delete wrong PNGs and remove their `image` field.
+   - **Look at every PNG** you produced (open each image file and view it). It must show that screen in that state: not a redirect, not a blank or half-loaded frame, not an error overlay. Fix and recapture; delete wrong PNGs and remove their `image` field.
    - Stop any server you started.
 5. **Register** (once): `cd UF && pnpm -s register <project> "<Name>"`.
 6. **Tell the user**: open http://localhost:4400 (start it with `cd UF && pnpm dev` if it isn't running). Report in visual terms: flows, screens, states, how many captured, the top 3-5 notes, and what couldn't be captured and why.
